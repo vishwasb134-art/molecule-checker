@@ -41,13 +41,16 @@ st.markdown(
     /* Broad, generous viewport container */
     .block-container {
         max-width: 1640px;
-        padding: 1.5rem 2.5rem 3.5rem 2.5rem;
+        padding: 2.2rem 2.2rem 3.5rem 2.2rem;
     }
 
-    /* High-contrast readable typography */
-    h1, h2, h3, p, label, .stMarkdown, [data-testid="stWidgetLabel"] p {
+    /* High-contrast readable typography (never clip headings) */
+    h1, h2, h3, p, label, .stMarkdown, [data-testid="stWidgetLabel"] p, [data-testid="stHeading"] {
         color: #0f172a !important;
         font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
     }
     h2, h3 {
         color: #1e293b !important;
@@ -55,6 +58,7 @@ st.markdown(
         letter-spacing: -0.02em;
         margin-top: 1.1rem !important;
         margin-bottom: 0.6rem !important;
+        line-height: 1.25 !important;
     }
 
     /* Bold 3D Hero Header */
@@ -141,6 +145,16 @@ st.markdown(
         color: #0f172a !important;
         border-radius: 10px !important;
     }
+    [data-baseweb="select"] > div {
+        min-height: 42px !important;
+        height: auto !important;
+    }
+    [data-baseweb="select"] span, [data-baseweb="select"] div {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        line-height: 1.3 !important;
+    }
     [data-baseweb="input"], [data-baseweb="select"] > div {
         border: 1.5px solid #a5b4fc !important;
         box-shadow: 0 2px 6px rgba(99, 102, 241, 0.08);
@@ -154,24 +168,37 @@ st.markdown(
         color: #4338ca !important;
     }
 
-    /* Broad colourful 3D metric cards */
+    /* Broad colourful 3D metric cards (prevent Streamlit ellipsis clipping) */
     [data-testid="stMetric"] {
         background: linear-gradient(160deg, #ffffff 0%, #f0f9ff 100%);
         border: 1px solid #bae6fd;
         border-radius: 16px;
-        padding: 16px 20px;
+        padding: 14px 16px;
         box-shadow:
             0 12px 26px -12px rgba(14, 165, 233, 0.25),
             0 2px 6px rgba(15, 23, 42, 0.04);
         transition: transform 0.18s ease, box-shadow 0.18s ease;
+        overflow: visible !important;
     }
     [data-testid="stMetric"]:hover {
         transform: translateY(-2px);
         box-shadow: 0 16px 32px -12px rgba(99, 102, 241, 0.30);
     }
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] > div,
+    [data-testid="stMetricLabel"] p,
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] > div {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: unset !important;
+        word-break: normal !important;
+        overflow-wrap: break-word !important;
+        line-height: 1.25 !important;
+    }
     [data-testid="stMetricLabel"] p {
         color: #4338ca !important;
-        font-size: 0.85rem !important;
+        font-size: 0.88rem !important;
         font-weight: 700 !important;
     }
     [data-testid="stMetricValue"] {
@@ -179,7 +206,7 @@ st.markdown(
         font-family: 'JetBrains Mono', monospace !important;
         font-variant-numeric: tabular-nums;
         font-weight: 800 !important;
-        font-size: 1.55rem !important;
+        font-size: clamp(1.05rem, 1.35vw, 1.42rem) !important;
     }
 
     /* Vibrant gradient download & search submit buttons (full width, single line) */
@@ -213,13 +240,19 @@ st.markdown(
         max-width: 100% !important;
     }
 
-    /* Broad readable geometry tables */
+    /* Broad readable geometry & calibration tables (never clip headers) */
+    [data-testid="stTable"] {
+        width: 100% !important;
+        overflow-x: auto !important;
+    }
     [data-testid="stTable"] table {
+        width: 100% !important;
+        table-layout: auto !important;
         background-color: #ffffff !important;
         color: #0f172a !important;
         font-family: 'JetBrains Mono', monospace !important;
         font-variant-numeric: tabular-nums;
-        font-size: 0.9rem !important;
+        font-size: 0.88rem !important;
         border-radius: 12px;
         overflow: hidden;
     }
@@ -228,7 +261,10 @@ st.markdown(
         color: #1e3a8a !important;
         font-family: 'Plus Jakarta Sans', sans-serif !important;
         font-weight: 800 !important;
-        padding: 10px 14px !important;
+        font-size: 0.84rem !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        padding: 9px 10px !important;
         border-bottom: 1.5px solid #bfdbfe !important;
     }
     [data-testid="stTable"] tbody tr:nth-child(even) {
@@ -236,7 +272,8 @@ st.markdown(
     }
     [data-testid="stTable"] tbody td {
         color: #0f172a !important;
-        padding: 8px 14px !important;
+        white-space: nowrap !important;
+        padding: 7px 10px !important;
     }
 
     /* Ensure selectbox dropdown popovers stay bright and readable in dark mode */
@@ -369,6 +406,15 @@ st.markdown(
         color: #78350f !important;
         font-weight: 800 !important;
         font-size: 1.06rem !important;
+    }
+    [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {
+        background: linear-gradient(135deg, #e0f2fe 0%, #ede9fe 100%) !important;
+        border: 2px solid #38bdf8 !important;
+    }
+    [data-testid="stAlertContentInfo"],
+    [data-testid="stAlertContentInfo"] p {
+        color: #1e3a8a !important;
+        font-weight: 600 !important;
     }
     [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) {
         background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%) !important;
@@ -959,31 +1005,33 @@ with tab1:
                     components.html(viewer._make_html(), height=600)
                 st.caption("3D Viewport Controls: Left-drag to rotate · Scroll to zoom · Right-drag to pan")
 
-            # 6. Drug-Likeness Check — all 5 Lipinski rules checked & verified
+            # 6. Drug-Likeness Check — all 5 Lipinski rules checked & verified in wide 3+2 rows
             st.subheader("Drug-Likeness Check (Lipinski's Rule of Five — All 5 Rules)")
 
-            m1, m2, m3, m4, m5 = st.columns(5, gap="medium")
-            with m1:
+            r1_c1, r1_c2, r1_c3 = st.columns(3, gap="medium")
+            with r1_c1:
                 st.metric("1. Molecular Weight", f"{mw:.2f} g/mol")
                 badge_cls = "rule-pass" if mw_pass else "rule-fail"
                 badge_txt = "✅ Pass · MW ≤ 500 Da" if mw_pass else "❌ Fail · MW > 500 Da"
                 st.markdown(f'<div class="rule-badge {badge_cls}">{badge_txt}</div>', unsafe_allow_html=True)
-            with m2:
+            with r1_c2:
                 st.metric("2. LogP (Lipophilicity)", f"{logp_display:.2f}")
                 badge_cls = "rule-pass" if logp_pass else "rule-fail"
                 badge_txt = "✅ Pass · LogP ≤ 5" if logp_pass else "❌ Fail · LogP > 5"
                 st.markdown(f'<div class="rule-badge {badge_cls}">{badge_txt}</div>', unsafe_allow_html=True)
-            with m3:
-                st.metric("3. H-Bond Donors (OH+NH)", f"{hbd}")
+            with r1_c3:
+                st.metric("3. H-Bond Donors (OH + NH)", f"{hbd}")
                 badge_cls = "rule-pass" if hbd_pass else "rule-fail"
                 badge_txt = "✅ Pass · Donors ≤ 5" if hbd_pass else "❌ Fail · Donors > 5"
                 st.markdown(f'<div class="rule-badge {badge_cls}">{badge_txt}</div>', unsafe_allow_html=True)
-            with m4:
-                st.metric("4. H-Bond Acceptors (N+O)", f"{hba}")
+
+            r2_c1, r2_c2 = st.columns(2, gap="medium")
+            with r2_c1:
+                st.metric("4. H-Bond Acceptors (N + O)", f"{hba}")
                 badge_cls = "rule-pass" if hba_pass else "rule-fail"
                 badge_txt = "✅ Pass · Acceptors ≤ 10" if hba_pass else "❌ Fail · Acceptors > 10"
                 st.markdown(f'<div class="rule-badge {badge_cls}">{badge_txt}</div>', unsafe_allow_html=True)
-            with m5:
+            with r2_c2:
                 st.metric("5. Molar Refractivity", f"{mol_mr:.2f}")
                 badge_cls = "rule-pass" if mr_pass else "rule-fail"
                 badge_txt = "✅ Pass · 40 ≤ MR ≤ 130" if mr_pass else "❌ Fail · MR outside 40–130"
@@ -1002,8 +1050,8 @@ with tab1:
                     f"Not drug-like — Passes {rules_passed}/5 criteria ({violations} violations; >1 violation suggests poor oral bioavailability)"
                 )
 
-            # Supplementary Veber oral bioavailability descriptors + scientific verification note
-            v1, v2, v_note = st.columns([1.0, 1.0, 2.5], gap="medium")
+            # Supplementary Veber oral bioavailability descriptors + full-width verification note
+            v1, v2 = st.columns(2, gap="medium")
             with v1:
                 rot_pass = rot_bonds <= 10
                 st.metric("Rotatable Bonds (Veber)", f"{rot_bonds}")
@@ -1014,19 +1062,19 @@ with tab1:
                 )
             with v2:
                 tpsa_pass = tpsa <= 140
-                st.metric("TPSA (Veber)", f"{tpsa:.2f} Å²")
+                st.metric("Topological Polar Surface Area (TPSA)", f"{tpsa:.2f} Å²")
                 st.markdown(
                     f'<div class="rule-badge {"rule-pass" if tpsa_pass else "rule-fail"}">'
                     f'{"✅ Pass · TPSA ≤ 140 Å²" if tpsa_pass else "❌ Low permeability · > 140 Å²"}</div>',
                     unsafe_allow_html=True,
                 )
-            with v_note:
-                st.info(
-                    "**Rule Verification:** Lipinski's original 1997 Rule of Five defines 4 core thresholds "
-                    "(MW ≤ 500 Da, LogP ≤ 5, OH+NH Donors ≤ 5, N+O Acceptors ≤ 10, allowing ≤ 1 violation); "
-                    "**Molar Refractivity (40–130, Ghose criterion)** is verified as the 5th drug-likeness rule, "
-                    "alongside **Veber's oral bioavailability** metrics (Rotatable Bonds ≤ 10, TPSA ≤ 140 Å²)."
-                )
+
+            st.info(
+                "**Rule Verification:** Lipinski's original 1997 Rule of Five defines 4 core thresholds "
+                "(MW ≤ 500 Da, LogP ≤ 5, OH+NH Donors ≤ 5, N+O Acceptors ≤ 10, allowing ≤ 1 violation); "
+                "**Molar Refractivity (40–130, Ghose criterion)** is verified as the 5th drug-likeness rule, "
+                "alongside **Veber's oral bioavailability** metrics (Rotatable Bonds ≤ 10, TPSA ≤ 140 Å²)."
+            )
 
             # 4. Energy Optimization Plot + Molecular Metrics (broad 2-column band)
             st.subheader(f"{ff_name} Energy Optimization")
@@ -1226,7 +1274,7 @@ with tab2:
         key="bl_mode_radio",
     )
 
-    bl_input_col, bl_plot_col = st.columns([1.0, 1.8], gap="large")
+    bl_input_col, bl_plot_col = st.columns([1.15, 1.85], gap="large")
 
     if bl_mode.startswith("Calibration Fit"):
         with bl_input_col:
@@ -1296,15 +1344,16 @@ with tab2:
                 norm_predicted = predicted_abs / path_length
                 norm_intercept = intercept / path_length
 
-                m_cols = st.columns(4, gap="medium")
-                with m_cols[0]:
+                m_r1 = st.columns(2, gap="medium")
+                with m_r1[0]:
                     st.metric("Molar Absorptivity (ε)", f"{format_eps(molar_absorptivity)} M⁻¹ cm⁻¹")
-                with m_cols[1]:
+                with m_r1[1]:
                     st.metric("Linearity (R²)", f"{r_squared:.4f}")
-                with m_cols[2]:
+                m_r2 = st.columns(2, gap="medium")
+                with m_r2[0]:
                     st.metric("Slope (ε × l)", f"{slope:.4f} M⁻¹")
-                with m_cols[3]:
-                    st.metric("Max A / l (1 cm norm.)", f"{float(norm_absorbances.max()):.4f} cm⁻¹")
+                with m_r2[1]:
+                    st.metric("Max Normalized A / l (1 cm)", f"{float(norm_absorbances.max()):.4f} cm⁻¹")
 
                 if slope <= 0:
                     st.warning("Slope is zero or negative — in Beer-Lambert's Law, absorbance normally increases with concentration.")
@@ -1386,11 +1435,11 @@ with tab2:
                     ):
                         trans_pct = 100.0 * (10.0 ** (-abs_val))
                         cal_rows.append({
-                            "Concentration (M)": round(float(conc_val), 5),
+                            "Conc. (M)": round(float(conc_val), 5),
                             "Measured A": round(float(abs_val), 4),
                             "Fitted A": round(float(pred_val), 4),
-                            "Normalized A / l (cm⁻¹)": round(float(norm_val), 4),
-                            "Transmittance (%T)": round(float(trans_pct), 2),
+                            "Norm. A / l (cm⁻¹)": round(float(norm_val), 4),
+                            "%T": round(float(trans_pct), 2),
                         })
                     st.table(cal_rows, hide_index=True, height=240)
 
@@ -1449,14 +1498,15 @@ with tab2:
                 sim_ref_abs = sim_eps * 1.0 * sim_concentrations
                 sim_trans = 100.0 * (10.0 ** (-sim_abs))
 
-                m_cols = st.columns(4, gap="medium")
-                with m_cols[0]:
+                m_r1 = st.columns(2, gap="medium")
+                with m_r1[0]:
                     st.metric("Slope (ε × l)", f"{sim_slope:.4f} M⁻¹")
-                with m_cols[1]:
+                with m_r1[1]:
                     st.metric("Path Length (l)", f"{sim_path_length:.2f} cm")
-                with m_cols[2]:
-                    st.metric("Max Absorbance", f"{float(sim_abs.max()):.4f}")
-                with m_cols[3]:
+                m_r2 = st.columns(2, gap="medium")
+                with m_r2[0]:
+                    st.metric("Max Absorbance (A)", f"{float(sim_abs.max()):.4f}")
+                with m_r2[1]:
                     st.metric("Min Transmittance (%T)", f"{float(sim_trans.min()):.2f}%")
 
                 if np.any(sim_abs > 1.5):
@@ -1514,10 +1564,10 @@ with tab2:
                     sim_rows = []
                     for c_val, a_val, ref_val, t_val in zip(sim_concentrations, sim_abs, sim_ref_abs, sim_trans):
                         sim_rows.append({
-                            "Concentration (M)": round(float(c_val), 5),
+                            "Conc. (M)": round(float(c_val), 5),
                             f"Absorbance (l={sim_path_length:.2f} cm)": round(float(a_val), 4),
-                            "Reference A (l=1.00 cm)": round(float(ref_val), 4),
-                            "Transmittance (%T)": round(float(t_val), 2),
+                            "Ref. A (1.00 cm)": round(float(ref_val), 4),
+                            "%T": round(float(t_val), 2),
                         })
                     st.table(sim_rows, hide_index=True, height=240)
 
